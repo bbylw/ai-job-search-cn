@@ -86,6 +86,19 @@ describe("落地页", () => {
     expect(menu).toHaveAttribute("hidden");
   });
 
+  it("移动端菜单可以用 Esc 关闭，并把焦点还给开关", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const toggle = screen.getByRole("button", { name: "打开菜单" });
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+    await user.keyboard("{Escape}");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
+  });
+
   it("主题按钮会在深浅色之间切换", async () => {
     const user = userEvent.setup();
     render(<App />);

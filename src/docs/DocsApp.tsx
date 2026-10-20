@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, GithubLogo, Moon, Sun } from "@phosphor-icons/react";
 import { REPO_URL } from "../content/site";
 import { toc } from "../content/docs";
@@ -31,6 +31,32 @@ export default function DocsApp() {
   const { theme, toggle } = useTheme();
   const [activeId, setActiveId] = useState(toc[0].id);
   const [navOpen, setNavOpen] = useState(false);
+  const sidebarRef = useRef<HTMLElement>(null);
+  const navToggleRef = useRef<HTMLButtonElement>(null);
+
+  // 窄屏下目录是一块覆盖正文的面板：Esc 与点外部都要能关掉它。
+  useEffect(() => {
+    if (!navOpen) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setNavOpen(false);
+      navToggleRef.current?.focus();
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node;
+      if (sidebarRef.current?.contains(target) || navToggleRef.current?.contains(target)) return;
+      setNavOpen(false);
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [navOpen]);
 
   // 滚动监听：把当前视口内的章节同步到侧边栏高亮。
   useEffect(() => {
@@ -103,6 +129,7 @@ export default function DocsApp() {
               <GithubLogo size={18} />
             </a>
             <button
+              ref={navToggleRef}
               type="button"
               className="icon-btn docs-nav-toggle"
               aria-expanded={navOpen}
@@ -122,6 +149,7 @@ export default function DocsApp() {
 
       <div className="docs-shell">
         <nav
+          ref={sidebarRef}
           className="docs-sidebar"
           id="docs-toc"
           aria-label="文档目录"
@@ -135,7 +163,7 @@ export default function DocsApp() {
                   <a
                     className={item.id === activeId ? "docs-toc-link is-active" : "docs-toc-link"}
                     href={`#${item.id}`}
-                    aria-current={item.id === activeId ? "true" : undefined}
+                    aria-current={item.id === activeId ? "location" : undefined}
                     onClick={() => setNavOpen(false)}
                   >
                     {item.label}

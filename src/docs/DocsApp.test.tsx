@@ -44,6 +44,23 @@ describe("文档站", () => {
     expect(document.getElementById("doc-panel-manual")).toHaveAttribute("hidden");
   });
 
+  it("标签页能用方向键切换，整组只占一个 Tab 停靠点", async () => {
+    const user = userEvent.setup();
+    render(<DocsApp />);
+
+    const first = screen.getByRole("tab", { name: "手动编辑" });
+    first.focus();
+
+    await user.keyboard("{ArrowRight}");
+    const second = screen.getByRole("tab", { name: "更新搜索条件" });
+    expect(second).toHaveAttribute("aria-selected", "true");
+    expect(second).toHaveFocus();
+    expect(first).toHaveAttribute("tabindex", "-1");
+
+    await user.keyboard("{End}");
+    expect(screen.getByRole("tab", { name: "保持更新" })).toHaveAttribute("aria-selected", "true");
+  });
+
   it("页面结尾有页脚，而不是在正文后直接断掉", () => {
     const { container } = render(<DocsApp />);
     const footer = container.querySelector(".docs-footer");

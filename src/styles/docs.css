@@ -827,3 +827,87 @@
     gap: 4px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   打印
+   文档站是真的会被打印的东西（命令清单、文件结构）。
+   深色主题下直接打印会把正文印成白字，所以这里无条件把配色拉回白底黑字，
+   并去掉顶栏、目录侧栏这些只在屏幕上有意义的东西。
+   -------------------------------------------------------------------------- */
+
+/* 纸面留白由页面自己给，不再靠容器内边距 */
+@page {
+  margin: 16mm 14mm;
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-deep: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --surface-3: #fff;
+    --fg: #111;
+    --fg-strong: #000;
+    --fg-muted: #333;
+    --fg-dim: #444;
+    --line: #ccc;
+    --line-strong: #999;
+    --accent: #000;
+    --accent-bright: #000;
+    --accent-soft: #f2f2f2;
+    --accent-line: #999;
+  }
+
+  /* 页面颗粒纹理与复制按钮都是屏幕上的东西，纸上没有意义 */
+  body::after,
+  .code-copy {
+    display: none;
+  }
+
+  .docs-topbar,
+  .docs-sidebar {
+    display: none;
+  }
+
+  .docs-shell {
+    display: block;
+  }
+
+  .docs-main {
+    padding-inline: 0;
+  }
+
+  .docs-content {
+    max-width: none;
+    /* 页面留白由 @page 给，这里只留一道保险：
+       不依赖打印对话框里的边距设置也能保证文字不贴边。 */
+    padding-block: 0;
+    padding-inline: 16px;
+  }
+
+  /* 条目与代码块尽量不跨页断开；标题不留在页尾孤行 */
+  .doc-section,
+  .doc-card,
+  .doc-callout,
+  .doc-spec-card,
+  .doc-command,
+  .doc-diff,
+  .doc-step,
+  .doc-points li,
+  .code-wrap,
+  .doc-tree,
+  .docs-footer {
+    break-inside: avoid;
+  }
+
+  .doc-h1,
+  .doc-h2,
+  .doc-h3,
+  .doc-h4 {
+    break-after: avoid;
+  }
+}

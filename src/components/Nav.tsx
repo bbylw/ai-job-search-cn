@@ -15,6 +15,8 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // 页面滚动后给导航加一条分隔线。
   // 用 IntersectionObserver 观察文档顶部的一个哨兵元素，
@@ -29,6 +31,31 @@ export function Nav() {
     observer.observe(sentinel);
     return () => observer.disconnect();
   }, []);
+
+  // 展开的菜单必须能被关掉：Esc 关闭并把焦点还给开关，点菜单以外也关闭。
+  // 否则键盘用户会被困在一个只能靠再按一次按钮才能退出的面板里。
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target as Node;
+      if (menuRef.current?.contains(target) || toggleRef.current?.contains(target)) return;
+      setMenuOpen(false);
+    }
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [menuOpen]);
 
   // 当前所在章节高亮。只有穿过视口中线的那一节算作当前节。
   useEffect(() => {
@@ -79,7 +106,7 @@ export function Nav() {
                   key={link.href}
                   className="nav-link"
                   href={link.href}
-                  aria-current={isActive ? "true" : undefined}
+                  aria-current={isActive ? "location" : undefined}
                   data-active={isActive ? "true" : "false"}
                 >
                   {link.label}
@@ -112,6 +139,7 @@ export function Nav() {
             </a>
 
             <button
+              ref={toggleRef}
               type="button"
               className="icon-btn nav-toggle"
               aria-expanded={menuOpen}
@@ -124,7 +152,7 @@ export function Nav() {
           </div>
         </div>
 
-        <div className="nav-mobile" id="mobile-menu" hidden={!menuOpen}>
+        <div className="nav-mobile" id="mobile-menu" ref={menuRef} hidden={!menuOpen}>
           <nav className="container" aria-label="移动端导航">
             {navLinks.map((link) => (
               <a
