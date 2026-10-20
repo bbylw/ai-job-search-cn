@@ -166,7 +166,10 @@
 
 .docs-content {
   max-width: var(--docs-measure);
-  padding-block: clamp(40px, 5vw, 72px) clamp(80px, 10vw, 140px);
+  padding-block: clamp(40px, 5vw, 72px) 0;
+  /* 从 -1 起算：概览那一节用的是 h1，不渲染编号，但它也会让计数器加一。
+     抵消这一格之后，「快速开始」才恰好是 01。 */
+  counter-reset: doc-chapter -1;
 }
 
 /* --------------------------------------------------------------------------
@@ -175,6 +178,20 @@
 
 .doc-section {
   padding-bottom: clamp(48px, 6vw, 84px);
+  counter-increment: doc-chapter;
+}
+
+/* 章节编号：这条页面有一万多像素长，光靠 h2 区分不出进度。 */
+.doc-section > .doc-h2::before {
+  content: counter(doc-chapter, decimal-leading-zero);
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  line-height: 1;
 }
 
 .doc-section + .doc-section {
@@ -682,6 +699,43 @@
   font-size: var(--fs-small);
   color: var(--fg-muted);
   line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   页脚
+   -------------------------------------------------------------------------- */
+
+.docs-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: clamp(16px, 3vw, 32px);
+  padding-top: 26px;
+  padding-bottom: clamp(48px, 7vw, 96px);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-micro);
+  color: var(--fg-muted);
+}
+
+.docs-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.docs-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  color: var(--fg-muted);
+  transition: color var(--t-base) var(--ease-out);
+}
+
+.docs-footer-links a:hover {
+  color: var(--accent);
 }
 
 /* --------------------------------------------------------------------------

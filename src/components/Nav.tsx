@@ -101,7 +101,7 @@ export function Nav() {
 
             {/* 仓库入口只留图标：同一个「去仓库」的意图，导航里不该再出现一次文字按钮 */}
             <a
-              className="icon-btn nav-github"
+              className="icon-btn"
               href={REPO_URL}
               target="_blank"
               rel="noreferrer noopener"

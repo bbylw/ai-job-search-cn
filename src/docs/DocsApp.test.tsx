@@ -44,6 +44,16 @@ describe("文档站", () => {
     expect(document.getElementById("doc-panel-manual")).toHaveAttribute("hidden");
   });
 
+  it("页面结尾有页脚，而不是在正文后直接断掉", () => {
+    const { container } = render(<DocsApp />);
+    const footer = container.querySelector(".docs-footer");
+    expect(footer).not.toBeNull();
+    expect(within(footer as HTMLElement).getByRole("link", { name: /介绍页/ })).toHaveAttribute(
+      "href",
+      "/",
+    );
+  });
+
   it("提供回到介绍页的入口", () => {
     render(<DocsApp />);
     const links = screen.getAllByRole("link", { name: /回到介绍页/ });

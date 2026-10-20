@@ -132,12 +132,21 @@ export const workflow = {
     {
       command: "/setup",
       title: "填写你的个人档案",
-      flow: ["档案文件准备就绪"],
+      flow: [
+        "三条入口：documents/ 文件夹、粘贴简历、问答访谈",
+        "先扫描你手上已有的材料，再提问",
+        "文档文件夹模式幂等，补充材料后可重跑",
+      ],
     },
     {
       command: "/scrape",
       title: "搜索招聘网站",
-      flow: ["按匹配度排序展示"],
+      flow: [
+        "并行搜索已安装的招聘网站技能",
+        "结果去重",
+        "按匹配度排序呈现",
+        "挑中一条直接转交 /apply",
+      ],
     },
     {
       command: "/apply <url>",

@@ -158,6 +158,18 @@ export default function DocsApp() {
               if (!Component) return null;
               return <Component key={item.id} />;
             })}
+
+            {/* 页面结尾：正文后面直接断掉会显得没写完。 */}
+            <footer className="docs-footer">
+              <p>本页内容与仓库根目录的 README.md 保持同步。</p>
+              <div className="docs-footer-links">
+                <a href={REPO_URL} target="_blank" rel="noreferrer noopener">
+                  GitHub 仓库
+                </a>
+                <a href="/">介绍页</a>
+                <span>MIT 协议</span>
+              </div>
+            </footer>
           </div>
         </main>
       </div>

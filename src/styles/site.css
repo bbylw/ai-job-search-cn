@@ -77,10 +77,6 @@
   flex-shrink: 0;
 }
 
-.nav-github {
-  padding: 9px 16px;
-}
-
 .nav-toggle {
   display: none;
 }
@@ -1342,14 +1338,6 @@
 
   .nav-toggle {
     display: inline-flex;
-  }
-
-  .nav-github span {
-    display: none;
-  }
-
-  .nav-github {
-    padding-inline: 11px;
   }
 }
 
