@@ -1,0 +1,173 @@
+/*
+ * 设计令牌
+ *
+ * 一套深色为主、明色为辅的双主题令牌。落地页与独立文档站共用这一套。
+ * 页面主题整体锁定，不在段落中间翻转。
+ * 配色：冷调炭黑底 + 单一暖金强调色。刻意避开 AI 紫渐变与米色加黄铜那套模板配色。
+ * 圆角规则：矩形表面只用两档：小组件 8px，卡片与面板 12px。
+ * 例外是圆形（步骤圆点）与胶囊形（标签），它们不属于矩形表面。
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* 底色 */
+  --bg: #0a0c0f;
+  --bg-deep: #06070a;
+  --surface: #10131a;
+  --surface-2: #161a22;
+  --surface-3: #1d222c;
+
+  /* 文字 */
+  --fg: #e6e9ef;
+  --fg-strong: #f6f8fb;
+  /* --fg-muted 承担正文级次要信息，--fg-dim 只留给小号标签。
+     两档都必须在最浅的一层表面（--surface-3）上通过 4.5:1。 */
+  --fg-muted: #9ea6b4;
+  --fg-dim: #838b99;
+
+  /* 线条 */
+  --line: #21262f;
+  --line-strong: #313846;
+
+  /* 强调色：暖金 */
+  --accent: #e0a53c;
+  --accent-bright: #f2bb5d;
+  --accent-ink: #17130a;
+  --accent-soft: rgba(224, 165, 60, 0.12);
+  --accent-line: rgba(224, 165, 60, 0.36);
+
+  /* 语义色 */
+  --ok: #6fbf8b;
+
+  /* 固定的深色底：像素画一类素材贴在它上面才不会被主题冲淡 */
+  --ink: #0a0c0f;
+
+  /* 表面顶部的细高光：给卡片一层实体的边缘厚度，而不是纯色平涂 */
+  --hairline: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  /* 图像上的压暗层，保证叠加文字的对比度 */
+  --scrim: linear-gradient(
+    180deg,
+    rgba(6, 7, 10, 0.15) 0%,
+    rgba(6, 7, 10, 0.72) 62%,
+    rgba(6, 7, 10, 0.94) 100%
+  );
+
+  /* 阴影：向背景色偏冷，不使用纯黑 */
+  --shadow-sm: 0 1px 2px rgba(2, 4, 8, 0.5);
+  --shadow-md: 0 24px 56px -32px rgba(2, 4, 8, 0.9);
+  --shadow-lg: 0 40px 90px -44px rgba(2, 4, 8, 0.95);
+
+  /* 字体 */
+  --sans:
+    "Space Grotesk", "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Noto Sans SC",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono:
+    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Microsoft YaHei Mono", monospace;
+
+  /* 圆角 */
+  --r-sm: 8px;
+  --r-md: 12px;
+
+  /* 布局 */
+  --container: 1200px;
+  --container-wide: 1440px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-y: clamp(88px, 11vw, 168px);
+
+  /* 字阶 */
+  /* display 上限 56px：中文标题一行 8 字，在两栏网格的文案栏里占七成宽，
+     不会顶到栏边。h2 收到 37px，与 h3 拉开两级，层级才立得住。 */
+  --fs-display: clamp(2.25rem, 4.4vw, 3.5rem);
+  --fs-h2: clamp(1.65rem, 2.8vw, 2.3rem);
+  /* h3 只有一档（区块小标题），h3-lg 只给 bento 里那张主视觉卡，
+     h4 给卡片内的条目标题。三者各司其职，不再有三套 h3 尺寸。 */
+  --fs-h3: clamp(1.05rem, 1.4vw, 1.2rem);
+  --fs-h3-lg: clamp(1.25rem, 1.9vw, 1.45rem);
+  --fs-h4: 1.02rem;
+  --fs-lead: clamp(1rem, 1.2vw, 1.1rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 140ms;
+  --t-base: 220ms;
+  --t-slow: 520ms;
+
+  /* 文档站 */
+  --docs-sidebar: 268px;
+  --docs-measure: 74ch;
+}
+
+/* 明亮主题 */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f7f8f9;
+  --bg-deep: #eef0f2;
+  --surface: #ffffff;
+  --surface-2: #f2f4f6;
+  --surface-3: #e7eaed;
+
+  --fg: #1b1f26;
+  --fg-strong: #0b0e13;
+  --fg-muted: #4b5260;
+  --fg-dim: #5f6773;
+
+  --line: #dfe2e6;
+  --line-strong: #c4c9d0;
+
+  --accent: #96600f;
+  --accent-bright: #7a4d0b;
+  --accent-ink: #fffaf0;
+  --accent-soft: rgba(150, 96, 15, 0.1);
+  --accent-line: rgba(150, 96, 15, 0.3);
+
+  --ok: #2f7d51;
+
+  --ink: #0a0c0f;
+
+  --hairline: inset 0 1px 0 rgba(16, 24, 40, 0.04);
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 24px 56px -36px rgba(16, 24, 40, 0.35);
+  --shadow-lg: 0 40px 90px -48px rgba(16, 24, 40, 0.4);
+}
+
+/* 跟随系统（未手动指定时） */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --bg: #f7f8f9;
+    --bg-deep: #eef0f2;
+    --surface: #ffffff;
+    --surface-2: #f2f4f6;
+    --surface-3: #e7eaed;
+
+    --fg: #1b1f26;
+    --fg-strong: #0b0e13;
+    --fg-muted: #4b5260;
+    --fg-dim: #5f6773;
+
+    --line: #dfe2e6;
+    --line-strong: #c4c9d0;
+
+    --accent: #96600f;
+    --accent-bright: #7a4d0b;
+    --accent-ink: #fffaf0;
+    --accent-soft: rgba(150, 96, 15, 0.1);
+    --accent-line: rgba(150, 96, 15, 0.3);
+
+    --ok: #2f7d51;
+
+    --hairline: inset 0 1px 0 rgba(16, 24, 40, 0.04);
+
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --shadow-md: 0 24px 56px -36px rgba(16, 24, 40, 0.35);
+    --shadow-lg: 0 40px 90px -48px rgba(16, 24, 40, 0.4);
+  }
+}

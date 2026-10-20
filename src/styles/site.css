@@ -1,0 +1,1463 @@
+/* ==========================================================================
+   落地页样式
+   每个区块使用不同的布局家族，避免整站重复同一种版式：
+   导航 / 非对称首屏 / 事实条 / 叙事+数据栏 / 全宽影像段 / 横向阶段轨 /
+   卡片网格 / 命令阶梯 / bento 网格 / 收尾段 / 页脚
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   导航
+   -------------------------------------------------------------------------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-base) var(--ease-out);
+}
+
+.nav[data-scrolled="true"] {
+  border-bottom-color: var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.nav-link {
+  position: relative;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  transition:
+    color var(--t-base) var(--ease-out),
+    background-color var(--t-base) var(--ease-out);
+}
+
+.nav-link:hover {
+  color: var(--fg-strong);
+  background: var(--surface-2);
+}
+
+/* 当前章节：一条金色下划线，不用填充块 */
+.nav-link[data-active="true"] {
+  color: var(--fg-strong);
+  font-weight: 500;
+}
+
+.nav-link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-github {
+  padding: 9px 16px;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-mobile {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.nav-mobile nav {
+  display: flex;
+  flex-direction: column;
+  padding-block: 10px;
+}
+
+.nav-mobile-link {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+}
+
+.nav-mobile-link:last-child {
+  border-bottom: 0;
+}
+
+.nav-mobile-link:hover {
+  color: var(--fg-strong);
+}
+
+/* --------------------------------------------------------------------------
+   首屏：非对称分栏
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  padding-block: clamp(56px, 8vw, 104px) clamp(72px, 9vw, 128px);
+  overflow: hidden;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-title {
+  margin-top: 20px;
+  font-size: var(--fs-display);
+  line-height: 1.12;
+}
+
+/* 手动断行：每行一个块，中文不会被浏览器拆在词中间 */
+.hero-title-line {
+  display: block;
+}
+
+.hero-lead {
+  margin-top: 24px;
+  max-width: 34ch;
+  font-size: var(--fs-lead);
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+/* 首屏右侧：两件视觉元素，都不是氛围图。
+   上半是这套工作流的真实产物，下半是一段真实的会话记录。 */
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hero-shot {
+  overflow: hidden;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  aspect-ratio: 16 / 7;
+}
+
+.hero-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+
+/* 会话记录：沿用代码块那套材质，让首屏和正文里的代码块是同一张皮 */
+.session {
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+
+.session-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px 9px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.session-label {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.session-title {
+  font-size: var(--fs-micro);
+  color: var(--fg-muted);
+}
+
+.session-body {
+  margin: 0;
+  padding: 15px 18px 17px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: var(--fg-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.session-line.is-cmd {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* 吉祥物：像素画，两种主题下都放在一块固定的深色墨底上，
+   否则浅色主题里那封白信封会直接消失。 */
+.mascot-plate {
+  overflow: hidden;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--ink);
+  aspect-ratio: 1;
+}
+
+.mascot-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mascot-caption {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   事实条：首屏下方的一行分隔事实
+   -------------------------------------------------------------------------- */
+
+.trust-strip {
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* 事实条：左对齐到内容轨。它是一条规，不是又一个居中块。 */
+.trust-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  padding-block: 16px;
+}
+
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 22px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+/* 事实之间只留一条发丝线，不再用装饰圆点 */
+.trust-item + .trust-item {
+  border-left: 1px solid var(--line-strong);
+}
+
+/* --------------------------------------------------------------------------
+   叙事：左侧正文 + 右侧数据栏
+   -------------------------------------------------------------------------- */
+
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: start;
+}
+
+.story-title {
+  font-size: var(--fs-h2);
+}
+
+/* 标题左侧的金色竖线：与其它区块的标题处理区分开 */
+.story-title::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  margin-bottom: 22px;
+}
+
+.story-p {
+  margin-top: 18px;
+  color: var(--fg-muted);
+  line-height: 1.85;
+  max-width: 62ch;
+}
+
+.story-p:first-of-type {
+  margin-top: 30px;
+  font-size: 1.06rem;
+  color: var(--fg);
+}
+
+.story-footnote {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.8;
+  max-width: 58ch;
+}
+
+.story-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+/* 数据栏：2×2 矩阵。不是竖排的发丝列表——收尾段的文档目录已经占了那套版式。 */
+.story-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  padding-block: 18px;
+}
+
+.stat:nth-child(even) {
+  padding-left: clamp(14px, 1.8vw, 24px);
+  border-left: 1px solid var(--line);
+}
+
+.stat:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+}
+
+.stat-value {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--fg-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-unit {
+  margin-left: 3px;
+  font-size: 0.42em;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.stat-label {
+  margin-top: 6px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+}
+
+.story {
+  /* 叙事段需要更多空气：它是唯一一个让读者坐下来读的长段文字。 */
+  padding-block: clamp(96px, 12vw, 184px);
+}
+
+/* --------------------------------------------------------------------------
+   全宽影像段
+   整页唯一一处以图像为主角的版面。前后都是文字网格，
+   这里用一张实拍照片把节奏断开。
+   -------------------------------------------------------------------------- */
+
+.band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(360px, 44vw, 520px);
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.band-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 30% 偏向左侧，窄屏裁切时笔记本和台灯仍然留在画面里 */
+  object-position: 30% 50%;
+}
+
+.band-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 7, 10, 0.94) 0%,
+      rgba(6, 7, 10, 0.78) 38%,
+      rgba(6, 7, 10, 0.38) 72%,
+      rgba(6, 7, 10, 0.22) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 7, 10, 0.32) 0%,
+      rgba(6, 7, 10, 0.04) 45%,
+      rgba(6, 7, 10, 0.72) 100%
+    );
+}
+
+.band-inner {
+  position: relative;
+  padding-block: clamp(52px, 7vw, 88px);
+}
+
+/* 照片自带明暗，不跟随主题；文字始终压在暗部上 */
+.band-title {
+  font-size: var(--fs-h2);
+  color: #f3f6f9;
+  max-width: 20ch;
+}
+
+.band-body {
+  margin-top: 16px;
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+  color: rgba(226, 232, 240, 0.76);
+  line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   工作流：横向阶段轨
+   -------------------------------------------------------------------------- */
+
+.workflow {
+  background: var(--surface);
+}
+
+/* 标题行：左边是说明，右边是吉祥物。整页只有这一处放角色。 */
+.workflow-intro-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.workflow-intro {
+  max-width: 58ch;
+}
+
+.workflow-intro h2 {
+  font-size: var(--fs-h2);
+}
+
+.workflow-mascot {
+  width: clamp(128px, 14vw, 176px);
+  text-align: center;
+}
+
+.workflow-lead {
+  margin-top: 16px;
+  font-size: var(--fs-lead);
+  color: var(--fg-muted);
+}
+
+.workflow-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(44px, 6vw, 72px);
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.stage {
+  position: relative;
+  padding: 26px clamp(20px, 2.6vw, 36px) 0 0;
+}
+
+.stage + .stage {
+  padding-left: clamp(20px, 2.6vw, 36px);
+  border-left: 1px solid var(--line);
+}
+
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stage-index {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stage-title {
+  margin-top: 18px;
+  font-size: var(--fs-h3);
+}
+
+.stage-flow {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  list-style: none;
+}
+
+.stage-flow li {
+  position: relative;
+  padding-left: 18px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
+
+.stage-flow li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  height: 1px;
+  background: var(--accent-line);
+}
+
+.workflow-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+.workflow-footnote {
+  padding-left: 20px;
+  border-left: 2px solid var(--accent-line);
+  color: var(--fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   前置要求：卡片网格
+   -------------------------------------------------------------------------- */
+
+/* 前置要求与快速开始都是高密度区块：留白收紧，视线在内容里。 */
+.requirements,
+.quick-start {
+  padding-block: clamp(80px, 10vw, 136px);
+}
+
+/* 标题行：标题在左，计数与一句说明在右，下方一条发丝线再接卡片。 */
+.requirements-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: start;
+  padding-bottom: clamp(26px, 3vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.requirements-title h2 {
+  font-size: var(--fs-h2);
+}
+
+.requirements-count {
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.requirements-lead p {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.85;
+  max-width: 46ch;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: clamp(28px, 3.4vw, 44px);
+}
+
+.spec-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* 最后一项讲的是降级行为，跨满一行 */
+.spec-card-wide {
+  grid-column: span 2;
+}
+
+/* 必需/可选 用文字标记，不用胶囊 */
+.spec-tag {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+}
+
+.spec-tag.is-optional {
+  color: var(--accent);
+}
+
+.spec-name {
+  margin-top: 6px;
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.spec-body {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   快速开始：编号阶梯
+   -------------------------------------------------------------------------- */
+
+.quick-start {
+  background: var(--surface);
+}
+
+.quick-start-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.52fr) minmax(0, 1.48fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.quick-start-intro {
+  position: sticky;
+  top: 96px;
+}
+
+.quick-start-intro h2 {
+  font-size: var(--fs-h2);
+}
+
+.quick-start-intro p {
+  margin-top: 16px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  max-width: 26ch;
+}
+
+.quick-start-intro .link-arrow {
+  margin-top: 22px;
+  font-size: var(--fs-small);
+}
+
+.ladder {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ladder-step {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 32px);
+  padding-block: clamp(26px, 3.6vw, 38px);
+  border-top: 1px solid var(--line);
+}
+
+.ladder-step:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* 左侧是真正要敲的工具名，不是装饰性的大号序号 */
+.ladder-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.ladder-index {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.ladder-command {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--fg-dim);
+  overflow-wrap: anywhere;
+}
+
+.ladder-title {
+  font-size: var(--fs-h3);
+}
+
+.ladder-text {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.85;
+  max-width: 68ch;
+}
+
+.ladder-step .code-wrap {
+  margin-top: 20px;
+}
+
+.ladder-note {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-line);
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   差异点：三种不同材质的 bento
+   -------------------------------------------------------------------------- */
+
+.differentiators-head {
+  max-width: 60ch;
+}
+
+.differentiators-head h2 {
+  font-size: var(--fs-h2);
+}
+
+.differentiators-head p {
+  margin-top: 16px;
+  font-size: var(--fs-lead);
+  color: var(--fg-muted);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.bento-cell {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.6vw, 30px);
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.bento-cell h3 {
+  font-size: var(--fs-h4);
+}
+
+.bento-cell p {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.85;
+}
+
+/* 下方那张：评分表在左，文字在右 */
+.bento-trim {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.bento-trim .bento-text {
+  padding: clamp(22px, 2.6vw, 30px) clamp(22px, 2.6vw, 30px) clamp(22px, 2.6vw, 30px) 0;
+}
+
+.bento-trim h3 {
+  font-size: var(--fs-h3-lg);
+}
+
+.bento-trim p {
+  font-size: 0.95rem;
+  color: var(--fg);
+  max-width: 52ch;
+}
+
+.bento-visual {
+  margin-bottom: 20px;
+}
+
+.bento-caption {
+  margin-top: 12px;
+  font-size: var(--fs-micro);
+  color: var(--fg-muted);
+}
+
+/* 材质一：真实排版的 PDF 样张。
+   两页都是真文字：第 1 页排到一半，职位标题被顶到第 2 页，
+   那个孤零零的标题就是这套工作流要修的东西。 */
+.bento-visual-pdf {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pdf-specimen {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.pdf-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 186px;
+  padding: 14px 13px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+
+.pdf-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--fg-strong);
+  letter-spacing: 0.01em;
+}
+
+.pdf-contact {
+  margin-top: 3px;
+  font-size: 0.55rem;
+  color: var(--fg-muted);
+}
+
+.pdf-label {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.pdf-role {
+  margin-top: 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.pdf-role.is-orphan {
+  color: var(--accent);
+}
+
+.pdf-meta {
+  margin-top: 2px;
+  font-size: 0.55rem;
+  color: var(--fg-muted);
+}
+
+.pdf-line {
+  margin-top: 4px;
+  font-size: 0.58rem;
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+/* 分页线钉在页底：第 1 页满了，标题被推到下一页 */
+.pdf-break {
+  position: relative;
+  display: block;
+  margin-top: auto;
+  height: 0;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.pdf-break-label {
+  position: absolute;
+  right: 0;
+  top: -9px;
+  padding-left: 6px;
+  background: var(--bg-deep);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: var(--fg-muted);
+}
+
+/* 材质二：ATS 读到的文本层 */
+.bento-visual-ats {
+  position: relative;
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow: hidden;
+}
+
+.ats-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
+.ats-line.is-bad .ats-text {
+  color: var(--fg-dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+}
+
+.ats-flag {
+  flex-shrink: 0;
+  font-size: 0.66rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.ats-line.is-total {
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--fg-strong);
+}
+
+/* 文本层被逐行扫描：解析器一行一行地读，这里跟着走一遍 */
+.ats-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent) 45%, transparent);
+  animation: ats-scan 3.4s var(--ease-inout) infinite;
+}
+
+@keyframes ats-scan {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(124px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 扫描线是动效，不是信息。关掉动效就让它彻底消失。 */
+  .ats-scan {
+    display: none;
+  }
+}
+
+/* 材质三：相关性评分 */
+.bento-visual-trim {
+  flex: 0 0 clamp(230px, 34%, 360px);
+  margin-bottom: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border-right: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+.trim-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  color: var(--fg-dim);
+}
+
+.trim-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 12px;
+  font-size: var(--fs-small);
+  color: var(--fg);
+}
+
+.trim-score {
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.trim-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.trim-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.trim-row.is-cut .trim-text {
+  color: var(--fg-dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+}
+
+.trim-row.is-cut .trim-bar-fill {
+  background: var(--line-strong);
+}
+
+.trim-flag {
+  grid-column: 1 / -1;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  color: var(--accent);
+}
+
+.differentiators-more {
+  margin-top: 28px;
+  font-size: var(--fs-small);
+}
+
+/* --------------------------------------------------------------------------
+   收尾段：行动在左，文档目录在右
+   -------------------------------------------------------------------------- */
+
+.closing {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding-block: clamp(60px, 8vw, 116px);
+}
+
+.closing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.closing-copy h2 {
+  font-size: var(--fs-h2);
+}
+
+.closing-copy p {
+  margin-top: 18px;
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.closing-index {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(20px, 3vw, 40px);
+}
+
+.closing-index-title {
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.closing-index ul {
+  list-style: none;
+}
+
+.closing-index li + li {
+  border-top: 1px solid var(--line);
+}
+
+.closing-index a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-block: 14px;
+}
+
+.closing-index-label {
+  font-weight: 500;
+  color: var(--fg-strong);
+  transition: color var(--t-base) var(--ease-out);
+}
+
+.closing-index-desc {
+  grid-column: 1;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+}
+
+.closing-index-arrow {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+  color: var(--fg-muted);
+  transition:
+    color var(--t-base) var(--ease-out),
+    transform var(--t-base) var(--ease-out);
+}
+
+.closing-index a:hover .closing-index-label {
+  color: var(--accent);
+}
+
+.closing-index a:hover .closing-index-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   页脚
+   -------------------------------------------------------------------------- */
+
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  padding-block: clamp(40px, 5vw, 64px) 32px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.footer-tagline {
+  margin-top: 14px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  max-width: 30ch;
+}
+
+.footer-h {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.footer-list {
+  margin-top: 16px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  transition: color var(--t-base) var(--ease-out);
+}
+
+.footer-list a:hover {
+  color: var(--accent);
+}
+
+.footer-license {
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-micro);
+  color: var(--fg-muted);
+}
+
+.footer-bottom a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  color: var(--fg-muted);
+  transition: color var(--t-base) var(--ease-out);
+}
+
+.footer-bottom a:hover {
+  color: var(--accent);
+}
+
+.footer-disclaimer {
+  margin-top: 16px;
+  font-size: var(--fs-micro);
+  line-height: 1.8;
+  color: var(--fg-muted);
+  max-width: 78ch;
+}
+
+/* --------------------------------------------------------------------------
+   响应式
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1040px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .hero-lead {
+    max-width: 46ch;
+  }
+
+  .story-grid,
+  .quick-start-grid,
+  .closing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .requirements-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .quick-start-intro {
+    position: static;
+  }
+
+  .quick-start-intro p {
+    max-width: none;
+  }
+
+  .workflow-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    padding: 26px 0;
+  }
+
+  .stage + .stage {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .workflow-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .closing-index {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-github span {
+    display: none;
+  }
+
+  .nav-github {
+    padding-inline: 11px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-cta .btn {
+    flex: 1 1 100%;
+  }
+
+  /* 窄屏上标题旁边的 128px 画框会把标题栏挤成一条窄缝：
+     改成文字在上、吉祥物以签名条的形式横排在下方。 */
+  .workflow-intro-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .workflow-mascot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+  }
+
+  .workflow-mascot .mascot-plate {
+    flex: 0 0 84px;
+  }
+
+  .workflow-mascot .mascot-caption {
+    margin-top: 0;
+  }
+
+  .trust-strip-inner {
+    justify-content: flex-start;
+    gap: 8px 0;
+  }
+
+  .trust-item {
+    padding-inline: 14px;
+    font-size: var(--fs-micro);
+  }
+
+  .trust-item + .trust-item {
+    border-left: 0;
+  }
+
+  .story-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .stat:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
+  }
+
+  .spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spec-card-wide {
+    grid-column: auto;
+  }
+
+  .ladder-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .ladder-marker {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-trim {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bento-trim .bento-text {
+    padding: 0 clamp(22px, 2.6vw, 30px) clamp(22px, 2.6vw, 30px);
+  }
+
+  .bento-visual-trim {
+    flex: none;
+    width: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}

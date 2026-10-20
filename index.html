@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>AI 求职系统 · 在你自己的机器上运行的求职申请框架</title>
+    <meta
+      name="description"
+      content="一个基于 Claude Code 构建的 AI 求职申请框架。填好你的个人档案，让 AI 评估职位、定制简历、撰写求职信，并准备面试。核心工作流与语言和国别无关。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI 求职系统 · 在你自己的机器上运行的求职申请框架" />
+    <meta
+      property="og:description"
+      content="Fork 一份，填好你的个人档案，让 Claude 帮你评估职位、定制简历、撰写求职信，并准备面试。"
+    />
+    <meta property="og:url" content="https://github.com/MadsLorentzen/ai-job-search" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      href="/fonts/space-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/jetbrains-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      // 在首次绘制前定好主题，避免深/亮色闪烁。
+      (function () {
+        try {
+          var stored = localStorage.getItem("ajs-theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

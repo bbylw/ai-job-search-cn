@@ -1,0 +1,775 @@
+/* ==========================================================================
+   文档站样式
+   与落地页共用令牌与基础层，但版式完全独立：
+   固定顶栏 + 侧边栏目录 + 单栏正文。密度更高，行距更松。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   顶栏
+   -------------------------------------------------------------------------- */
+
+.docs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 60px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding-inline: var(--gutter);
+  min-width: 0;
+}
+
+.docs-topbar-inner > .brand {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.docs-topbar-sep {
+  color: var(--fg-dim);
+  font-family: var(--mono);
+}
+
+.docs-topbar-title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+.docs-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* 三横线的菜单图标 */
+.docs-nav-toggle-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 18px;
+  height: 18px;
+}
+
+.docs-nav-toggle-bars span {
+  display: block;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   骨架：侧边栏 + 正文
+   -------------------------------------------------------------------------- */
+
+.docs-shell {
+  display: grid;
+  grid-template-columns: var(--docs-sidebar) minmax(0, 1fr);
+  align-items: start;
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+/* 窄屏下侧边栏默认收起，由顶栏按钮切换 */
+@media (max-width: 960px) {
+  .docs-sidebar {
+    display: none;
+  }
+
+  .docs-sidebar[data-open="true"] {
+    display: block;
+  }
+}
+
+.docs-sidebar-inner {
+  padding: 28px 20px 40px;
+}
+
+.docs-sidebar-label {
+  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.docs-sidebar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.docs-toc-link {
+  position: relative;
+  display: block;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  transition:
+    color var(--t-base) var(--ease-out),
+    background-color var(--t-base) var(--ease-out);
+}
+
+.docs-toc-link:hover {
+  color: var(--fg-strong);
+  background: var(--surface-2);
+}
+
+.docs-toc-link.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+.docs-sidebar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  transition: color var(--t-base) var(--ease-out);
+}
+
+.docs-sidebar-cta:hover {
+  color: var(--accent);
+}
+
+.docs-main {
+  min-width: 0;
+  padding-inline: clamp(24px, 5vw, 64px);
+}
+
+.docs-content {
+  max-width: var(--docs-measure);
+  padding-block: clamp(40px, 5vw, 72px) clamp(80px, 10vw, 140px);
+}
+
+/* --------------------------------------------------------------------------
+   章节与排版
+   -------------------------------------------------------------------------- */
+
+.doc-section {
+  padding-bottom: clamp(48px, 6vw, 84px);
+}
+
+.doc-section + .doc-section {
+  padding-top: clamp(48px, 6vw, 84px);
+  border-top: 1px solid var(--line);
+}
+
+.doc-h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  line-height: 1.18;
+}
+
+.doc-h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+}
+
+.doc-h3 {
+  font-size: 1.18rem;
+}
+
+.doc-h4 {
+  font-size: 1.02rem;
+}
+
+.doc-lead {
+  margin-top: 14px;
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: var(--fg-muted);
+  max-width: 62ch;
+}
+
+.doc-p {
+  margin-top: 16px;
+  color: var(--fg-muted);
+  line-height: 1.85;
+  max-width: var(--docs-measure);
+}
+
+.doc-note {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-line);
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+.doc-note-block {
+  margin-top: 24px;
+}
+
+.doc-block + .doc-block {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.doc-block > .doc-lead {
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   提示块
+   -------------------------------------------------------------------------- */
+
+.doc-callout {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.doc-callout + .doc-callout {
+  margin-top: 14px;
+}
+
+.doc-callout-accent {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.doc-callout-label {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.doc-callout p {
+  font-size: var(--fs-small);
+  line-height: 1.85;
+  color: var(--fg-muted);
+}
+
+.doc-callout-label a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent-line);
+}
+
+.doc-callout-label a:hover {
+  color: var(--accent-bright);
+}
+
+/* --------------------------------------------------------------------------
+   快速开始：编号步骤
+   -------------------------------------------------------------------------- */
+
+.doc-steps {
+  margin-top: 36px;
+  list-style: none;
+  counter-reset: doc-step;
+}
+
+.doc-step + .doc-step {
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.doc-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.doc-step-num {
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-step .doc-p {
+  margin-top: 12px;
+}
+
+.doc-step .code-wrap {
+  margin-top: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   前置要求：卡片网格
+   -------------------------------------------------------------------------- */
+
+.doc-spec-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.doc-spec-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.doc-spec-tag {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+}
+
+.doc-spec-tag.is-optional {
+  color: var(--accent);
+}
+
+.doc-spec-name {
+  margin-top: 6px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--fg-strong);
+}
+
+.doc-spec-desc {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   命令参考
+   -------------------------------------------------------------------------- */
+
+.doc-command-groups {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 62px);
+}
+
+/* 组头：左边标题，右边一句用途说明。下面那条发丝线就是这一组的分界。 */
+.doc-command-group-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  gap: 8px 24px;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-command-group-head p {
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+.doc-commands {
+  margin: 0;
+}
+
+.doc-command {
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.doc-command:first-child {
+  padding-top: 18px;
+  border-top: 0;
+}
+
+.doc-command dt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doc-command-summary {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--fg-strong);
+}
+
+.doc-command dd {
+  margin: 12px 0 0;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.85;
+  max-width: var(--docs-measure);
+}
+
+/* --------------------------------------------------------------------------
+   /apply 流程：竖向时间线
+   -------------------------------------------------------------------------- */
+
+.doc-flow {
+  margin: 36px 0 0;
+  list-style: none;
+  position: relative;
+}
+
+.doc-flow::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--line);
+}
+
+.doc-flow-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 18px;
+  padding-bottom: 26px;
+}
+
+.doc-flow-item:last-child {
+  padding-bottom: 0;
+}
+
+.doc-flow-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.doc-flow-body p {
+  margin-top: 8px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   特点
+   -------------------------------------------------------------------------- */
+
+/* 特点：双列条目。五条特点排成一条通栏发丝表，视线要从左上拉到右下。 */
+.doc-diff-list {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 44px);
+}
+
+.doc-diff {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 14px;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.doc-diff-index {
+  grid-row: span 2;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-diff p {
+  grid-column: 2;
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   自定义：标签页
+   -------------------------------------------------------------------------- */
+
+.doc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-tab {
+  padding: 7px 14px;
+  border-radius: var(--r-sm);
+  font-size: 0.88rem;
+  color: var(--fg-muted);
+  transition:
+    color var(--t-base) var(--ease-out),
+    background-color var(--t-base) var(--ease-out);
+}
+
+.doc-tab:hover {
+  color: var(--fg-strong);
+  background: var(--surface-2);
+}
+
+.doc-tab[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+.doc-tab-panel {
+  padding-top: 28px;
+}
+
+.doc-tab-panel .code-wrap {
+  margin-top: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   文件清单：文件名 + 它装了什么
+   不做成通栏表格：表头与横线在只有两列内容时纯属噪声。
+   -------------------------------------------------------------------------- */
+
+.doc-files {
+  margin-top: 20px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-files li {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  gap: 8px 22px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.doc-files code {
+  color: var(--accent);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.doc-files span {
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.75;
+}
+
+/* --------------------------------------------------------------------------
+   扩展点
+   -------------------------------------------------------------------------- */
+
+.doc-points {
+  margin-top: 20px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doc-points li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.doc-points strong {
+  color: var(--fg-strong);
+  font-size: 0.95rem;
+}
+
+.doc-points span {
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   文件结构
+   -------------------------------------------------------------------------- */
+
+.doc-tree {
+  margin-top: 32px;
+  padding: 20px 22px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--bg-deep);
+  overflow-x: auto;
+}
+
+.doc-tree pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: var(--fg);
+}
+
+.doc-tree .c {
+  color: var(--fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   技巧卡片
+   -------------------------------------------------------------------------- */
+
+.doc-cards {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.doc-cards-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.doc-card {
+  padding: 20px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.doc-card p {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  color: var(--fg-muted);
+  line-height: 1.8;
+}
+
+/* --------------------------------------------------------------------------
+   响应式
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .docs-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs-sidebar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    z-index: 55;
+    width: min(320px, 84vw);
+    height: calc(100vh - 60px);
+    background: var(--bg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .docs-nav-toggle {
+    display: inline-flex;
+  }
+
+  .doc-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-command-group-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 961px) {
+  .docs-nav-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .doc-spec-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-diff-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-diff {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-diff-index {
+    grid-row: auto;
+    margin-bottom: 6px;
+  }
+
+  .doc-diff p {
+    grid-column: 1;
+  }
+
+  .doc-files li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doc-cards-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 窄屏顶栏：品牌名只留标记，GitHub 按钮只留图标 */
+@media (max-width: 480px) {
+  .docs-topbar-inner {
+    gap: 8px;
+  }
+
+  .docs-topbar-sep,
+  .docs-topbar-title {
+    display: none;
+  }
+
+  .docs-topbar .brand-name {
+    display: none;
+  }
+
+  .docs-topbar-actions {
+    gap: 4px;
+  }
+}
