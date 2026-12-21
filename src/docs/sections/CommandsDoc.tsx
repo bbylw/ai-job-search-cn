@@ -3,7 +3,7 @@ import { commandGroups, commandsLead } from "../../content/docs";
 /**
  * 命令参考。
  *
- * 十一条命令排成一条长清单没有人会读完，所以按用途分成四组：
+ * 十二条命令排成一条长清单没有人会读完，所以按用途分成四组：
  * 走完一份申请、找准方向、接上已有工具、改造框架本身。
  */
 export function CommandsDoc() {

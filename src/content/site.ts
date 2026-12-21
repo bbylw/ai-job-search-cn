@@ -29,7 +29,7 @@ export type Requirement = {
   wide?: boolean;
 };
 
-export const REPO_URL = "https://github.com/MadsLorentzen/ai-job-search";
+export const REPO_URL = "https://github.com/ai-job-search-dev/ai-job-search";
 export const DOCS_URL = "/docs.html";
 
 export const navLinks: Link[] = [
@@ -117,7 +117,7 @@ export const story = {
 export const workflow = {
   title: "这是什么",
   lead: "一套结构化工作流，把 Claude Code 打造成全栈求职申请助手。",
-  body: "核心工作流（自我建档、匹配度评估，以及「起草到审阅」式的申请流水线）与语言和国别无关。招聘网站搜索技能是针对丹麦市场构建的，但这一模式被设计成可以替换为你本地的招聘网站。",
+  body: "核心工作流（自我建档、匹配度评估，以及「起草到审阅」式的申请流水线）与语言和国别无关。招聘网站搜索技能已迁移至 community-portals 仓库，按市场分目录维护：你可以复制所需门户到 .agents/skills/，也可以用 /add-portal 自建。",
   footnote:
     "该框架内置了职业规划最佳实践，包括结构化的评估标准、着眼未来的求职信定位，以及可选的薪资对标。",
   /**
@@ -177,22 +177,22 @@ export const requirements: {
     {
       name: "Python 3.10+",
       tag: "必需",
-      body: "运行仓库中的 tools 脚本：求职 CLI 批量安装、简历编译校验、上游更新预览。",
+      body: "运行 tools/ 目录下的全部工具脚本：求职 CLI 安装、PDF 校验、HTML 看板生成与上游更新预览。",
     },
     {
       name: "Bun",
       tag: "必需",
-      body: "运行 .agents/skills 下的招聘网站 CLI 工具。",
+      body: "运行从 community-portals 复制到 .agents/skills/ 下的招聘网站 CLI 工具。",
     },
     {
       name: "LaTeX 发行版",
       tag: "必需",
-      body: "需要 lualatex 与 xelatex。简历用 lualatex，求职信用 xelatex。",
+      body: "推荐包含 lualatex 与 xelatex 的精简安装（macOS / Linux 用 TinyTeX，Windows 用 Basic MiKTeX），完整发行版同样可用。",
     },
     {
       name: "pypdf 或 Poppler",
       tag: "可选",
-      body: "用于 /apply 的 ATS 可解析性检查。两者都缺失时降级为人工目视审阅。",
+      body: "用于 /apply 的 ATS 可解析性检查。推荐 pip install pypdf，两者都缺失时降级为人工目视审阅。",
       wide: true,
     },
   ],
@@ -200,25 +200,25 @@ export const requirements: {
 
 export const quickStart = {
   title: "快速开始",
-  lead: "三步，从克隆仓库到发出第一份定制申请。",
+  lead: "三步，从创建私有副本到发出第一份定制申请。",
   steps: [
     {
-      title: "Fork 与克隆",
-      body: "先 fork 一份仓库到你名下。注意：公开仓库的 fork 只能是公开的，而 /setup 会把姓名、联系方式、履历写进被版本跟踪的文件。只服务于自己的求职请用私有仓库。",
-      code: "gh repo fork MadsLorentzen/ai-job-search --clone\ncd ai-job-search",
+      title: "创建私有副本",
+      body: "公开仓库的 fork 永远是公开的，而 /setup 会把个人资料写入被版本跟踪的文件。只用于自己求职请建私有副本；仅在回传贡献时才 fork。",
+      code: "gh repo clone ai-job-search-dev/ai-job-search\ncd ai-job-search\ngit remote rename origin upstream\ngh repo create ai-job-search --private --source=. --remote=origin --push",
       codeLabel: "gh",
     },
     {
-      title: "安装求职工具",
-      body: "它会为 .agents/skills/*/cli/ 下的每个招聘网站 CLI 执行 bun install，采用发现机制而不是硬编码清单，所以你新增的招聘网站同样会被纳入。",
+      title: "按需添加招聘网站（可选）",
+      body: "主仓库不再内置门户 CLI；未安装时 /scrape 改用 WebSearch。从 community-portals 审查并复制所需目录到 .agents/skills/ 后运行安装脚本。",
       code: "python3 tools/install_portal_clis.py",
       codeLabel: "python3",
-      note: "加 --dry-run 可以预览它将会安装什么。",
+      note: "安装时强制 --ignore-scripts，并跳过含生命周期脚本的 CLI；加 --dry-run 可先预览。",
     },
     {
       title: "设置个人档案并申请",
       body: "/setup 读取你的 documents 文件夹，或通过问答式访谈逐步完成。之后 /scrape 搜索职位，/apply 负责评估匹配度、起草材料、审阅、修订并输出。",
-      code: "claude\n# 然后在 Claude Code 中：\n/setup\n/scrape\n/apply https://jobindex.dk/job/1234567",
+      code: "claude\n# 然后在 Claude Code 中：\n/setup\n/scrape\n/apply https://boards.greenhouse.io/acme/jobs/1234567",
       codeLabel: "claude",
     },
   ] as Step[],
@@ -256,7 +256,7 @@ export const differentiators = {
  */
 export const closing = {
   title: "现在，它是你的了",
-  body: "Fork 仓库，填好档案，让 Claude 帮你把每一份申请都写得像为你一个人定制的一样。整个过程跑在你自己的机器上。",
+  body: "创建私有副本（或 fork 参与贡献），填好档案，让 Claude 帮你把每一份申请都写得像为你一个人定制的一样。整个过程跑在你自己的机器上。",
   primary: { label: "Fork 仓库", href: REPO_URL },
   /**
    * 这里刻意只留一个行动。文档的入口是右边的目录，
@@ -264,7 +264,7 @@ export const closing = {
    */
   indexTitle: "文档目录",
   index: [
-    { label: "命令参考", desc: "十一条斜杠命令，各自负责哪一步", href: `${DOCS_URL}#commands` },
+    { label: "命令参考", desc: "十二条斜杠命令，各自负责哪一步", href: `${DOCS_URL}#commands` },
     { label: "/apply 原理", desc: "从评估到定稿的八个步骤", href: `${DOCS_URL}#how-apply-works` },
     { label: "自定义", desc: "档案、模板、招聘网站、评分标准", href: `${DOCS_URL}#customize` },
     { label: "文件结构", desc: "仓库里每样东西放在哪", href: `${DOCS_URL}#file-tree` },
@@ -278,23 +278,28 @@ export const footer = {
     { label: "GitHub 仓库", href: REPO_URL },
     { label: "文档", href: DOCS_URL },
     {
+      label: "community-portals",
+      href: "https://github.com/ai-job-search-dev/community-portals",
+    },
+    {
       label: "社区 fork 与改编",
-      href: "https://github.com/MadsLorentzen/ai-job-search/discussions/78",
+      href: "https://github.com/ai-job-search-dev/ai-job-search/discussions/78",
     },
     {
       label: "参与贡献",
-      href: "https://github.com/MadsLorentzen/ai-job-search/blob/master/CONTRIBUTING.md",
+      href: "https://github.com/ai-job-search-dev/ai-job-search/blob/master/CONTRIBUTING.md",
     },
     {
       label: "安全说明",
-      href: "https://github.com/MadsLorentzen/ai-job-search/blob/master/SECURITY.md",
+      href: "https://github.com/ai-job-search-dev/ai-job-search/blob/master/SECURITY.md",
     },
     {
       label: "详细配置指南",
-      href: "https://github.com/MadsLorentzen/ai-job-search/blob/master/SETUP.md",
+      href: "https://github.com/ai-job-search-dev/ai-job-search/blob/master/SETUP.md",
     },
   ],
   credits: [
+    { label: "Mads Lorentzen & contributors", href: `${REPO_URL}/graphs/contributors` },
     { label: "Mikkel Krogholm", href: "https://github.com/mikkelkrogsholm" },
     { label: "Anthropic Claude Code", href: "https://claude.com/claude-code" },
   ],
