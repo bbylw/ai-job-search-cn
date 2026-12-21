@@ -37,12 +37,13 @@ describe("文档站内容数据", () => {
     expect(names).not.toContain("/apply");
     expect(names).not.toContain("/setup");
     expect(names).not.toContain("/scrape");
+    expect(names).toContain("/story");
     expect(names).toContain("/reset");
   });
 
-  it("十一条命令分成四组，每组有标题与用途说明", () => {
+  it("十二条命令分成四组，每组有标题与用途说明", () => {
     expect(commandGroups).toHaveLength(4);
-    expect(commands).toHaveLength(11);
+    expect(commands).toHaveLength(12);
     for (const group of commandGroups) {
       expect(group.title.length).toBeGreaterThan(0);
       expect(group.lead.length).toBeGreaterThan(0);

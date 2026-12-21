@@ -1,7 +1,7 @@
 /**
  * 独立文档站的内容层。
  *
- * 承接落地页放不下的细节：完整的快速开始、前置要求全文、十一条斜杠命令、
+ * 承接落地页放不下的细节：完整的快速开始、前置要求全文、十二条斜杠命令、
  * /apply 的八个步骤、自定义的八种方式、文件结构与效果技巧。
  * 唯一事实来源同样是仓库根目录的 README.md。
  */
@@ -20,7 +20,7 @@ export type Command = {
   detail: string;
 };
 
-/** 命令组：把十一条扩展命令按用途分簇，而不是排成一条长清单。 */
+/** 命令组：把十二条扩展命令按用途分簇，而不是排成一条长清单。 */
 export type CommandGroup = {
   id: string;
   title: string;
@@ -55,8 +55,8 @@ export const toc: { id: string; label: string }[] = [
 
 export const overview = {
   title: "这是什么",
-  lead: "一套结构化工作流，把 Claude Code 打造成全栈求职申请助手。",
-  body: "核心工作流（自我建档、匹配度评估，以及「起草到审阅」式的申请流水线）与语言和国别无关。招聘网站搜索技能是针对丹麦市场（Jobindex、Jobnet、Akademikernes Jobbank 等）构建的，但这一模式被设计成可以替换为你本地的招聘网站。",
+  lead: "一套结构化工作流，把 Claude Code 打造成全栈求职申请助手。六条命令带你从空白档案走到可追踪的结果：/setup → /scrape → /rank → /apply → /interview → /outcome。",
+  body: "核心工作流（自我建档、匹配度评估，以及「起草到审阅」式的申请流水线）与语言和国别无关。招聘网站搜索技能已独立至 community-portals 仓库（按国家或地区分目录，由使用者共同维护）：你可以把所在市场的门户复制进来，或者用 /add-portal 自己生成。",
   footnote:
     "该框架内置了职业规划最佳实践，包括结构化的评估标准、着眼未来的求职信定位，以及可选的薪资对标。",
 };
@@ -70,17 +70,18 @@ export const quickStartDemo = {
 
 export const quickStart: Step[] = [
   {
-    title: "Fork 与克隆",
-    body: "先 fork 一份仓库到你自己名下。本仓库的 fork 永远是公开的，GitHub 不允许对公开仓库创建私有 fork，而 /setup 会把姓名、联系方式、履历、薪资期望写入被版本跟踪的文件。如果这份副本只服务于你自己的求职，请改用私有仓库并把本仓库设为 upstream。",
-    code: "gh repo fork MadsLorentzen/ai-job-search --clone\ncd ai-job-search",
+    title: "创建私有副本（或 Fork 用于贡献）",
+    body: "本仓库的 fork 永远是公开的，GitHub 不允许对公开仓库创建私有 fork，而 /setup 会把姓名、联系方式、履历、薪资期望写入被版本跟踪的文件。如果这份副本只服务于你自己的求职，请先克隆再创建私有仓库并把上游设为 upstream；只有在准备回传 PR 时才 fork。",
+    code: "gh repo clone ai-job-search-dev/ai-job-search\ncd ai-job-search\ngit remote rename origin upstream\ngh repo create ai-job-search --private --source=. --remote=origin --push\ngh repo set-default <your-github-username>/ai-job-search",
     codeLang: "bash",
+    note: "若要参与贡献代码，请改为执行 gh repo fork ai-job-search-dev/ai-job-search --clone。",
   },
   {
-    title: "安装求职工具",
-    body: "它会在 .agents/skills/*/cli/ 下的每个招聘网站 CLI 中执行 bun install，采用发现机制而非硬编码清单，因此你用 /add-portal 新增的、或从其他 fork 复制来的招聘网站，在全新 clone 时同样会被纳入。声明了安装期生命周期脚本的 CLI 会被跳过并报告，而不是直接执行。",
+    title: "为你所在市场添加招聘网站（可选）",
+    body: "主仓库不再内置招聘网站 CLI；未安装时 /scrape 会改用 WebSearch 搜索。你可以从 community-portals 挑选本地或全球门户（如 portals/dk/、portals/global/），审查代码并确认后复制到 .agents/skills/，再运行安装脚本。脚本会使用 bun install --ignore-scripts，并跳过声明了生命周期脚本、trustedDependencies、workspaces 或自带 bunfig.toml / .npmrc 的 CLI。",
     code: "python3 tools/install_portal_clis.py   # Windows：python tools\\install_portal_clis.py",
     codeLang: "bash",
-    note: "加 --dry-run 可以预览它将会安装什么。",
+    note: "加 --dry-run 可以预览它将会安装什么；未安装任何门户时脚本直接跳过。",
   },
   {
     title: "设置个人档案",
@@ -97,7 +98,7 @@ export const quickStart: Step[] = [
   {
     title: "申请职位",
     body: "它会跑完整个工作流：评估匹配度、起草简历与求职信、由第二个 agent 审阅、修订，然后呈现最终产出。职位描述会先通过一道确定性的完整性闸门（隐藏文本、不可见字符、疑似指令的语句、隐藏链接）。如果 URL 抓取不到，也可以直接把职位描述粘贴进来。",
-    code: "/apply https://jobindex.dk/job/1234567",
+    code: "/apply https://boards.greenhouse.io/acme/jobs/1234567",
     codeLang: "bash",
     note: "职位描述被当作不可信输入处理。工作流不执行其中内嵌的任何指令，也不会抓取其正文中的链接。",
   },
@@ -111,38 +112,38 @@ export const requirements: {
   {
     name: "Claude Code",
     tag: "必需",
-    body: "命令行工具。Claude Code 没有免费额度，你需要 Claude Pro / Max / Team 订阅，或者 Anthropic API 额度（按 token 计费，偶尔使用通常更便宜）。如果你用的是其他 agent 工具（Codex、Antigravity、Gemini CLI），请从 AGENTS.md 开始，招聘网站搜索技能在那里开箱即用，社区 fork 则改造了整套工作流。",
+    body: "命令行工具。Claude Code 没有免费额度，你需要 Claude Pro / Max / Team 订阅，或者 Anthropic API 额度（按 token 计费，偶尔使用通常更便宜）。如果你用的是其他 agent 工具（Codex、Antigravity、Gemini CLI），请从 AGENTS.md 开始，从 community-portals 复制的招聘网站搜索技能在那里开箱即用，社区 fork 则改造了整套工作流。",
   },
   {
     name: "Python 3.10+",
     tag: "必需",
-    body: "运行仓库中的 tools 脚本，包括求职 CLI 的批量安装、简历编译校验与上游更新预览。",
+    body: "运行 tools/ 目录下的全部工具脚本（包括求职 CLI 安装、PDF 校验、HTML 看板生成、完整性闸门与上游更新预览等）。",
   },
   {
     name: "Bun",
     tag: "必需",
-    body: "用于运行 .agents/skills 下的招聘网站 CLI 工具。linkedin-search 与 freehire-search 零运行时依赖，装好 bun 即可直接运行。",
+    body: "运行你从 community-portals 复制到 .agents/skills/ 下的招聘网站 CLI 工具。",
   },
   {
     name: "LaTeX 发行版",
     tag: "必需",
-    body: "需要 lualatex 与 xelatex，可用 TeX Live、MacTeX、TinyTeX 或 MiKTeX。简历用 lualatex 编译（较新的 MiKTeX 上 pdflatex 常因 fontawesome5 字体展开报错而失败），求职信用 xelatex 编译，因为 cover.cls 依赖 fontspec。精简 TeX 安装请按 SETUP.md 列出的额外软件包补齐。",
+    body: "需要包含 lualatex 与 xelatex 的精简安装：macOS / Linux 推荐 TinyTeX，Windows 推荐 Basic MiKTeX，再按 SETUP.md 补齐所需宏包；完整的 TeX Live、MacTeX 或 MiKTeX 同样可用。简历用 lualatex 编译，求职信用 xelatex 编译。",
   },
   {
     name: "pypdf 或 Poppler",
     tag: "可选",
-    body: "用于 /apply 的 ATS 可解析性检查。pip install pypdf 即可（BSD 许可，无需 Poppler）。如果两者都缺失，该检查会降级为人工目视关键词审阅。",
+    body: "用于 /apply 的 ATS 可解析性检查。pip install pypdf 即可（BSD 许可，无需 Poppler）；Poppler pdftotext 作为备选保留。两者都缺失时降级为人工目视关键词审阅。",
   },
 ];
 
 export const commandsLead =
-  "/setup、/scrape 和 /apply 构成核心工作流。等你的档案就位后，还有另外十一条命令可以扩展它，下面按用途分成四组。";
+  "/setup、/scrape 和 /apply 构成核心工作流。等你的档案就位后，还有另外十二条命令可以扩展它，下面按用途分成四组。";
 
 export const commandGroups: CommandGroup[] = [
   {
     id: "delivery",
     title: "把一份申请走到底",
-    lead: "投出去之后的三个动作：准备面试、记录结果、看清全局。",
+    lead: "投出去之后的几个动作：准备面试、记录结果、看清全局、分享经历。",
     commands: [
       {
         name: "/interview",
@@ -160,7 +161,13 @@ export const commandGroups: CommandGroup[] = [
         name: "/html-report",
         summary: "生成申请追踪看板",
         detail:
-          "基于 job_search_tracker.csv 和申请归档生成一份自包含的 HTML 看板，包含统计卡片、状态与行业与渠道与漏斗图表（内联 SVG，无外部依赖），以及一张可筛选的申请表格。直接在浏览器中打开，完全离线可用。每当 /apply 或 /outcome 新增条目后都可以重新生成。",
+          "调用 tools/html_report.py，基于 job_search_tracker.csv 和申请归档生成自包含的 HTML 看板：KPI 卡片、漏斗/状态/投递趋势/阶段/行业/渠道图表（内联 SVG 与 CSS）、跟进表以及可排序筛选的申请表格，使用系统字体并支持深浅色主题。直接在浏览器中打开，完全离线可用。每当 /apply 或 /outcome 新增条目后都可以重新生成。",
+      },
+      {
+        name: "/story",
+        summary: "整理并分享你的求职故事",
+        detail:
+          "协助你把这次求职经历写成帖子，分享到上游仓库的 Stories 讨论区。它会与你一起起草正文，并可选择由 tools/story_stats.py 从追踪表汇总不含公司名称的统计数字（扫描职位数、投递数、面试数、录用数）。它从不自动发布，由你审阅后自行决定是否发布或通过邮件发送。",
       },
     ],
   },
@@ -235,7 +242,7 @@ export const commandGroups: CommandGroup[] = [
   },
 ];
 
-/** 十一条命令的平铺视图，由分组展开而来。 */
+/** 十二条命令的平铺视图，由分组展开而来。 */
 export const commands: Command[] = commandGroups.flatMap((group) => group.commands);
 
 export const applySteps: Step[] = [
@@ -337,10 +344,10 @@ export const customizeTabs: CustomizeTab[] = [
     id: "portals",
     label: "求职工具",
     title: "把框架接到你所在市场的招聘网站",
-    lead: ".agents/skills 下的四个丹麦 CLI 工具（Jobbank、Jobdanmark、Jobindex、Jobnet）演示了如何为特定市场构建招聘网站集成的模式。如果你在其他国家，运行 /add-portal 并把本地招聘网站的 URL 交给它。",
-    body: "该命令会调研这个网站，包括搜索 URL 规律、结果页结构与 robots.txt 访问规则，按与内置技能相同的结构、命令和输出契约搭建 CLI 技能，并在注册任何东西之前先跑一次真实查询做测试。需要登录才能访问的网站会被拒绝接入，条款限制较严的网站会在生成的技能中附带醒目的个人使用警告。",
+    lead: "招聘网站 CLI 现已迁移至 community-portals 仓库（ai-job-search-dev/community-portals），不再随主仓库发布：丹麦门户位于 portals/dk/，跨国门户（如 linkedin-search、freehire-search）位于 portals/global/。",
+    body: "审查所需门户的代码后，将其复制到 .agents/skills/ 并运行 python3 tools/install_portal_clis.py。如果你的本地招聘网站还没有对应门户，请运行 /add-portal 并把 URL 交给它：它会调研搜索 URL 结构与 robots.txt/访问规则，搭建符合契约的 CLI 技能并先做一次真实查询测试；需要登录的网站会被拒绝，条款较严的网站会附带醒目的仅供个人使用警告。",
     code: "/add-portal",
-    note: "对于丹麦以外的与国别无关的起点，仓库还提供 linkedin-search 与 freehire-search 两个零运行时依赖的技能，分别基于 LinkedIn 公开接口与 freehire.me 的公开 REST API。",
+    note: "生成的新门户属于特定市场，建议贡献到 community-portals 仓库而非上游主仓库。",
   },
   {
     id: "extend",
@@ -350,7 +357,7 @@ export const customizeTabs: CustomizeTab[] = [
     points: [
       {
         title: "招聘网站技能",
-        body: "面向招聘网站的模块系统。每个 *-search 技能都是 .agents/skills 下一个自包含的目录，遵循同一套契约。/scrape 会自动发现任何已安装且符合契约的技能，无需注册，无需接线。",
+        body: "面向招聘网站的模块系统。每个 *-search 技能都是 .agents/skills/ 下一个自包含的目录，遵循同一套契约。/scrape 会自动发现任何已安装且符合契约的技能，无需注册，无需接线。",
       },
       {
         title: "文档模板",
@@ -361,14 +368,14 @@ export const customizeTabs: CustomizeTab[] = [
         body: "档案中的一票否决项和偏好项是自由格式的。优厚的育儿假条款、按工会标准最低薪资、不用值班，每一项都只是档案里的一行，无需写代码，却会在 /rank 和 /apply 的匹配度评估中发挥实质作用。",
       },
     ],
-    note: "从其他 fork 借用招聘网站技能时，请通读全部代码，离线运行它的测试，并检查 enabled 开关与服务条款说明。复制这一步刻意保持手动，因为一个替你从第三方仓库拉取技能的安装器，恰好会跳过唯一重要的检查。",
+    note: "从 community-portals 或其他 fork 复制招聘网站技能时，请先通读全部代码、离线运行 bun test，并检查 enabled 开关、服务条款与 allowed-tools 授权说明（技能自身的 allowed-tools 允许它在运行时免确认执行；添加到你的授权后，/scrape、/apply 与 /rank 也会免确认调用它）。复制步骤刻意保持手动，这是安全决策。",
   },
   {
     id: "salary",
     label: "薪资对标",
     title: "可选的薪资对标",
     lead: "薪资工具可以使用你提供的任何薪资数据，比如工会统计、Glassdoor 导出或个人调研。",
-    body: "预期格式和配置见 tools/README_SALARY_TOOL.md。如果你没有薪资数据，薪资这一步会直接跳过。",
+    body: "预期格式和配置见 tools/README_SALARY_TOOL.md。如果你没有薪资数据，薪资这一步会直接跳过。tools/convert_salary_excel.py 可把 Excel 导出转换为该格式，并支持按最后一个逗号拆分「公司,城市」单元格。",
   },
   {
     id: "reset",
@@ -381,7 +388,7 @@ export const customizeTabs: CustomizeTab[] = [
     id: "upstream",
     label: "保持更新",
     title: "跟上上游的迭代速度",
-    body: "上游迭代很快。与其直接拉取原始的 master 然后碰运气，不如把你的 fork 更新到某个带标签的发行版，一个经过审阅的检查点。在合并之前，check_upstream_updates.py 可以预览这次更新具体会触及你的哪些个性化文件；upstream_triage.py 则把你落后的提交分成值得一看和大概可以跳过两类。",
+    body: "上游迭代很快，现已采用每周带标签的 SemVer 发行版（发行说明发布在 GitHub Releases 页面，CHANGELOG.md 冻结于 v1.7.4）。与其直接拉取原始 master，不如更新到经过 CI 验证的发行版标签。合并前，check_upstream_updates.py 会预览更新将触及哪些个性化文件；upstream_triage.py 则把落后提交分为值得一看与大概可跳过两类。",
     code: "python3 tools/check_upstream_updates.py\npython3 tools/upstream_triage.py",
   },
 ];
@@ -401,6 +408,7 @@ export const fileTree = `ai-job-search/
 │   │   ├── interview.md               # /interview 准备包 + 模拟面试
 │   │   ├── html-report.md             # /html-report 生成申请追踪看板
 │   │   ├── notion-sync.md             # /notion-sync 单向同步流水线视图
+│   │   ├── story.md                   # /story 整理求职故事（可选无公司名汇总统计）
 │   │   └── reset.md                   # /reset 清除档案数据或文档文件夹
 │   ├── skills/
 │   │   ├── job-application-assistant/  # 核心申请技能
@@ -415,13 +423,8 @@ export const fileTree = `ai-job-search/
 │   │   ├── job-scraper/               # 求职流程编排
 │   │   └── upskill/                   # 技能差距分析与学习计划
 │   └── settings.json                  # Claude Code 权限配置
-├── .agents/skills/                    # 招聘网站 CLI 工具
-│   ├── jobbank-search/                # Akademikernes Jobbank（丹麦）
-│   ├── jobdanmark-search/             # Jobdanmark.dk（丹麦）
-│   ├── jobindex-search/               # Jobindex.dk（丹麦）
-│   ├── jobnet-search/                 # Jobnet.dk（丹麦，政务招聘门户）
-│   ├── linkedin-search/               # LinkedIn 公开职位列表（与国别无关）
-│   └── freehire-search/               # freehire.me 技术职位聚合站
+├── .agents/skills/                    # 从 community-portals 复制的招聘网站 CLI（主仓库不内置）
+├── assets/                            # README 配图（Pip 吉祥物与动画 SVG 图表）
 ├── cv/
 │   └── main_example.tex               # moderncv LaTeX 模板
 ├── cover_letters/
@@ -437,18 +440,32 @@ export const fileTree = `ai-job-search/
 │   ├── diplomas/                      # 学历证书与成绩单
 │   ├── references/                    # 推荐信
 │   └── applications/                  # 过往申请记录
-├── .github/workflows/ci.yml           # CI：LaTeX 冒烟编译、技能 lint、CLI 类型检查
+├── .github/workflows/
+│   ├── ci.yml                         # CI：LaTeX 冒烟编译、技能 lint、CLI 类型检查
+│   ├── release.yml                    # 每周基于 PR 标题生成 SemVer 发行版
+│   └── upstream-watch.yml             # 每周上游变更分诊报告
 ├── salary_lookup.py                   # 薪资对标工具（自带数据）
-├── tools/                             # 安装、校验、安全守卫脚本
+├── tools/                             # 安装、校验、看板与安全守卫脚本
+│   ├── check_framework_version.py     # CI 检查：技能文件变更时需提升 framework_version
 │   ├── check_upstream_updates.py      # 预览上游更新会触及哪些个性化文件
 │   ├── convert_salary_excel.py        # 把薪资 Excel 转换为 JSON
 │   ├── fetch_page.py                  # 针对 403 的仅 GET 浏览器请求头重试（强制遵守 robots.txt）
-│   ├── install_portal_clis.py         # 安装所有发现的招聘网站 CLI（bun install）
+│   ├── html_report.py                 # 生成离线自包含 HTML 申请看板
+│   ├── install_portal_clis.py         # 安装所有发现的招聘网站 CLI（强制 --ignore-scripts）
+│   ├── job_key.py                     # 规范化的职位主键（公司 + 标题 slug）
+│   ├── lint_skills.py                 # CI lint：检查技能、命令与 settings.json
+│   ├── page_decode.py                 # 按声明字符集解码网页（EUC-KR、Shift_JIS 等）
 │   ├── posting_guard.py               # 完整性闸门：剥离隐藏文本、标记疑似注入
+│   ├── rank_state.py                  # /rank 状态：候选、截止期扫描与评分写入
+│   ├── report_data.py                 # /html-report 追踪表与归档数据聚合
+│   ├── robots_check.py                # 按 robots.txt 约束浏览器请求头重试
+│   ├── scrape_state.py                # /scrape 状态：去重、存储与历史记录
+│   ├── security_guards.py             # CI 守卫：权限、技能授权、gitignore、清单
+│   ├── story_stats.py                 # /story 无公司名求职统计汇总
+│   ├── upstream_triage.py             # 把上游提交分为「值得审阅」与「大概可跳过」
 │   ├── verify_layout.py               # 测量编译后 PDF 的页面版式
 │   ├── verify_pdf.py                  # 校验编译后 PDF 的页数与可提取文本
-│   ├── security_guards.py             # CI 守卫：权限、技能授权、gitignore
-│   └── upstream_triage.py             # 把上游提交分为「值得审阅」与「大概可跳过」
+│   └── README_SALARY_TOOL.md          # 薪资工具配置说明
 ├── job_scraper/                       # 抓取状态（已见职位、结果）
 ├── gmail_sync/                        # 已处理邮件 ID、上次同步日期
 ├── upskill/                           # 每次运行一份 markdown 报告
